@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f0e9d7" />
+    <title>风物商店 · 罐头藏品陈列柜</title>
+    <style>
+      /*__CSS__*/
+    </style>
+  </head>
+  <body data-view="shelf" data-phase="0">
+    <div class="page">
+      <header>
+        <div class="brand-wrap">
+          <button
+            class="back-btn"
+            id="back-shelf"
+            type="button"
+            aria-label="返回陈列柜"
+          >
+            <i data-icon="back"></i><span>陈列柜</span>
+          </button>
+          <span class="brand-sep" aria-hidden="true"></span>
+          <button
+            class="brand"
+            id="brand-home"
+            type="button"
+            aria-label="风物商店陈列柜"
+          >
+            <canvas
+              width="150"
+              height="78"
+              id="brand-mark"
+              aria-hidden="true"
+            ></canvas
+            ><span>风物商店<small>SEASIDE SUPPLY</small></span>
+          </button>
+        </div>
+        <div class="shelf-actions">
+          <span class="shelf-count" id="shelf-count">已收录 1 / 4</span>
+          <button
+            class="save shelf-reel"
+            id="shelf-reel"
+            type="button"
+            aria-pressed="false"
+            title="从陈列柜一键自动演示开罐、旋转、落日、入夜全流程（快捷键 P）"
+          >
+            <i data-icon="play"></i><span>录屏演示</span>
+          </button>
+        </div>
+        <div class="header-actions">
+          <button
+            class="sound"
+            id="sound"
+            aria-label="开启海风音乐"
+            aria-pressed="false"
+          >
+            <i data-icon="mute"></i><span>海风音乐</span></button
+          ><button class="save" id="save">
+            <i data-icon="post"></i><span>存明信片</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="shelf-view" id="shelf-view" aria-label="风物罐头陈列柜">
+        <main class="shelf-main">
+          <section class="shelf-intro">
+            <div class="category"><span></span>罐头藏品目录</div>
+            <h1>
+              风物<span>罐头<span class="stop">。</span></span>
+            </h1>
+            <div class="script" lang="it">La Collezione</div>
+            <p class="shelf-lead">
+              把四季里的微缩风景，
+              封进可以随时掀开的马口铁盒。
+            </p>
+            <button class="lid-button shelf-enter" id="enter-featured" type="button">
+              <i data-icon="lid"></i><span>打开第 01 罐 · 海风</span><b aria-hidden="true">↗</b>
+            </button>
+          </section>
+          <div class="cabinet-wrap">
+            <div class="cabinet" id="cabinet" role="list"></div>
+          </div>
+        </main>
+        <section class="light-bar shelf-bar" aria-label="藏品筛选">
+          <div class="light-heading">
+            <span class="short-rule"></span>
+            <div>
+              <small>COLLECTION SHELF</small>
+              <h2>陈列目录</h2>
+            </div>
+          </div>
+          <div class="shelf-filters" role="group" aria-label="按状态筛选藏品">
+            <button type="button" data-filter="all" aria-pressed="true">
+              全部藏品<small>04</small>
+            </button>
+            <button type="button" data-filter="playable" aria-pressed="false">
+              可开罐<small>01</small>
+            </button>
+            <button type="button" data-filter="upcoming" aria-pressed="false">
+              筹备中<small>03</small>
+            </button>
+          </div>
+          <div class="tiny-waves" aria-hidden="true">
+            <i data-icon="waves"></i>
+          </div>
+        </section>
+      </section>
+
+      <section class="detail-view" id="detail-view" hidden>
+        <main class="hero">
+          <section class="intro">
+            <div class="category"><span></span>NO. 01 · 微缩海岸藏品</div>
+            <h1>
+              海风<span>罐头<span class="stop">。</span></span>
+            </h1>
+            <div class="script" lang="it">Mare Mio</div>
+            <p id="verse">海风吹过红白灯塔，
+一艘小帆船在铁盒里等潮来。</p>
+            <button class="lid-button" id="lid" aria-pressed="true">
+              <i data-icon="lid"></i><span>合上铁盒</span
+              ><b aria-hidden="true">↗</b>
+            </button>
+          </section>
+          <div class="stage-box">
+            <div
+              class="stage"
+              id="stage"
+              tabindex="0"
+              role="group"
+              aria-label="海风罐头三维模型，拖动或按方向键旋转，点击灯塔、小屋、小船或海面可互动，按 P 键启动运镜演示，双击回到初始视角。"
+            ></div>
+            <div class="model-hint">
+              <button
+                id="home-view"
+                title="恢复初始视角"
+                aria-label="恢复初始视角"
+              >
+                <i data-icon="orbit"></i></button
+              ><span>拖动旋转</span><span class="sep"></span
+              ><button id="detail" aria-pressed="false">
+                <i data-icon="zoom"></i><span>近看港口</span>
+              </button
+              ><span class="sep"></span
+              ><button
+                id="reel"
+                aria-pressed="false"
+                title="自动演一遍开罐、旋转、落日、入夜运镜（快捷键 P）"
+              >
+                <i data-icon="play"></i><span>录屏演示</span>
+              </button>
+            </div>
+          </div>
+        </main>
+        <section class="light-bar" aria-label="光照设置">
+          <div class="light-heading">
+            <span class="short-rule"></span>
+            <div>
+              <small>HARBOR LIGHT</small>
+              <h2>港口天色</h2>
+            </div>
+          </div>
+          <div class="modes" role="group" aria-label="选择港口天色">
+            <button data-mode="0" aria-pressed="true">
+              <canvas width="112" height="112" aria-hidden="true"></canvas
+              ><span>晴昼<small>14:20</small></span>
+            </button>
+            <button data-mode="1" aria-pressed="false">
+              <canvas width="112" height="112" aria-hidden="true"></canvas
+              ><span>落日<small>18:40</small></span>
+            </button>
+            <button data-mode="2" aria-pressed="false">
+              <canvas width="112" height="112" aria-hidden="true"></canvas
+              ><span>入夜<small>21:10</small></span>
+            </button>
+          </div>
+          <div class="tiny-waves" aria-hidden="true">
+            <i data-icon="waves"></i>
+          </div>
+        </section>
+      </section>
+    </div>
+
+    <dialog id="upcoming-dialog">
+      <div class="dialog-head">
+        <strong id="up-heading">藏品预告</strong>
+        <button id="up-close" aria-label="关闭预告">
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <div class="upcoming-body">
+        <div class="upcoming-tin">
+          <div class="tin-shell tin-shell-lg">
+            <canvas id="up-canvas" width="960" height="576"></canvas>
+          </div>
+        </div>
+        <div class="upcoming-meta">
+          <div class="up-kicker" id="up-kicker"></div>
+          <h3 id="up-title"></h3>
+          <div class="up-latin" id="up-latin" lang="it"></div>
+          <p class="up-note" id="up-note"></p>
+          <div class="up-plan">
+            <small>计划封存景物</small>
+            <p id="up-contents"></p>
+          </div>
+          <div class="up-actions">
+            <button type="button" class="up-wish" id="up-wish" aria-pressed="false">
+              <i data-icon="heart"></i><span>想看这罐</span>
+            </button>
+            <button type="button" class="up-jump" id="up-jump">
+              <span>先逛第 01 罐 · 海风</span><b aria-hidden="true">↗</b>
+            </button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="postcard">
+      <div class="dialog-head">
+        <strong>海岸明信片</strong>
+        <button id="close" aria-label="关闭明信片">
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <div class="postcard-layout">
+        <div class="postcard-preview">
+          <img id="print" alt="海风罐头 3:4 海岸明信片" />
+        </div>
+        <div class="postcard-editor">
+          <div class="field">
+            <div class="field-label">
+              <label for="card-verse">明信片寄语</label>
+              <div class="presets" role="group" aria-label="快捷寄语模板">
+                <button type="button" data-preset="default">默认</button>
+                <button type="button" data-preset="gift">寄给某人</button>
+                <button type="button" data-preset="summer">留给夏天</button>
+              </div>
+            </div>
+            <textarea
+              id="card-verse"
+              rows="2"
+              maxlength="46"
+              placeholder="写一句想装进罐头里的话…"
+            ></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="card-sign">落款 / 收件人</label>
+              <input
+                id="card-sign"
+                type="text"
+                maxlength="20"
+                placeholder="例如：To 阿晚 · From 小海"
+              />
+            </div>
+            <div class="field field-date">
+              <label for="card-date">邮戳日期</label>
+              <input
+                id="card-date"
+                type="text"
+                maxlength="14"
+                placeholder="2026.11.30"
+              />
+            </div>
+          </div>
+          <a id="download" class="download" download="海风罐头.png"
+            ><i data-icon="download"></i>保存高清明信片</a
+          >
+          <small class="save-tip">1080 × 1440 竖版 · 手机上也可长按图片保存</small>
+        </div>
+      </div>
+    </dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <script>
+      /*__JS__*/
+    </script>
+  </body>
+</html>
